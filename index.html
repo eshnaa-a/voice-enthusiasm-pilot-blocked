@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Voice Enthusiasm Pilot</title>
+
+    <!-- Core jsPsych -->
+    <link rel="stylesheet" href="jspsych.css">
+    <script src="jspsych.js"></script>
+
+    <!-- Plugins -->
+    <script src="plugins/plugin-html-button-response.js"></script>
+    <script src="plugins/plugin-audio-button-response.js"></script>
+    <script src="plugins/plugin-html-slider-response.js"></script>
+    <script src="plugins/plugin-html-keyboard-response.js"></script>
+    <script src="plugins/plugin-survey-html-form.js"></script>
+
+    <!-- Optional: custom CSS -->
+    <style>
+        .circle-container {
+            display: flex;
+            justify-content: space-between;
+        }
+        .circle-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid black;
+            margin-bottom: 5px;
+        }
+        .circle-label {
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Load Realtime Database -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+          apiKey: "AIzaSyAWmpeNZp0K0QWpEeKAlxOfhYSrZU44Xdo",
+          authDomain: "enthusiasm-pilot-blocked.firebaseapp.com",
+          databaseURL: "https://enthusiasm-pilot-blocked-default-rtdb.firebaseio.com",
+          projectId: "enthusiasm-pilot-blocked",
+          storageBucket: "enthusiasm-pilot-blocked.firebasestorage.app",
+          messagingSenderId: "377651148569",
+          appId: "1:377651148569:web:6c2b5986f86c75d6a77788",
+          measurementId: "G-W9XF2S23FM"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        // Make saveTrialData globally accessible
+        window.saveTrialData = function(trialData, projectName = "enthusiasm_blocked") {
+            const participantID = trialData.participant;
+            database.ref(`${projectName}/${participantID}`).push(trialData)
+                .then(() => console.log("Data saved:", trialData))
+                .catch(error => console.error("Error saving data:", error));
+        };
+    </script>
+
+    <!-- Load experiment -->
+    <script src="experiment.js"></script>
+</body>
+</html>
