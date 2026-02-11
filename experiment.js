@@ -3,7 +3,7 @@ const urlParams = new URLSearchParams(window.location.search);
 const PARTICIPANT_ID = urlParams.get('PID') || `P${Math.floor(Math.random() * 1e9)}`;
 
 /*--------Confirmation code---------*/
-const CONFIRMATION_CODE = "1CD32A66A5";
+const CONFIRMATION_CODE = "C40D0B9C72";
 
 /* ---------- Initialize jsPsych ---------- */
 const jsPsych = initJsPsych({
